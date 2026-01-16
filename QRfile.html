@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YUNI Portfolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #0a192f;  /* Dark blue background */
+            color: #e2e8f0;  /* Light gray text */
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .title {
+            background-color: #0f2849;  /* Darker blue header */
+            padding: 50px 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            border-bottom: 4px solid #fbbf24;  /* Yellow accent border */
+        }
+
+        .title h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .title h1 span {
+            color: #fbbf24;  /* Yellow accent */
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #cbd5e1;
+        }
+
+        /* Mission Section */
+        .mission {
+            background-color: #112240;  /* Dark blue card */
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 50px;
+            border-left: 5px solid #fbbf24;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .mission h2 {
+            color: #fbbf24;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .mission p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+
+        /* Instructions Section */
+        .instructions {
+            background-color: #1a365d;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border: 1px solid #fbbf24;
+        }
+
+        .instructions h3 {
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+            color: #cbd5e1;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        /* Portfolio Grid */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            transition: all 0.3s ease;
+        }
+
+        .column:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(251, 191, 36, 0.2);
+        }
+
+        .content {
+            background-color: #1e293b;  /* Dark blue cards */
+            border-radius: 12px;
+            padding: 25px;
+            height: 100%;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+
+        .content:hover {
+            border-color: #fbbf24;
+        }
+
+        .content img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid #334155;
+        }
+
+        .content h3 {
+            color: #fbbf24;  /* Yellow project titles */
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .content p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+            min-height: 120px;
+        }
+
+        .demo-link {
+            display: inline-block;
+            background-color: #1e40af;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #1e40af;
+            margin-top: 10px;
+        }
+
+        .demo-link:hover {
+            background-color: #fbbf24;
+            color: #0f2849;
+            border-color: #fbbf24;
+        }
+
+        .link-note {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f2849;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 4px solid #fbbf24;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            color: #fbbf24;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #fbbf24;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .title h1 {
+                font-size: 2.5rem;
+            }
+            
+            .column {
+                min-width: 100%;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="title">
+        <div class="container">
+            <h1><span>YUNI</span> PORTFOLIO</h1>
+            <p class="subtitle">Innovative projects blending technology with creative solutions</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Mission Section -->
+        <div class="mission">
+            <h2>Our Mission</h2>
+            <p>[Project mission description will be added here. This section will explain the purpose, vision, and goals of YUNI's projects. It will highlight the innovative approach and the impact we aim to create through our work.]</p>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="instructions">
+            <h3>How to Add Your Content:</h3>
+            <ul>
+                <li><strong>Project Names:</strong> Replace "PROJECT NAME 1" with your actual project names</li>
+                <li><strong>Descriptions:</strong> Replace "Project description..." with your project details</li>
+                <li><strong>Demo Links:</strong> Replace "#" with your Google Drive video links</li>
+                <li><strong>Images:</strong> Replace Unsplash URLs with your actual project images</li>
+            </ul>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <h2 style="color: #fbbf24; margin-bottom: 30px; font-size: 2rem;">Our Projects</h2>
+        
+        <div class="row">
+            <!-- Project 1 -->
+            <div class="column">
+                <div class="content">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         alt="Project 1">
+                    <h3>PROJECT NAME 1</h3>
+                    <p>Project description will be added here. This will include details about the project's purpose, technologies used, and key features.</p>
+                    <a href="https://drive.google.com/drive/u/0/my-drive/YOUR_PROJECT_1_VIDEO_LINK" 
+                       class="demo-link" 
+                       target="_blank">
+                        View Demo Video
+                    </a>
+                    <p class="link-note">Google Drive link format</p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="column">
+                <div class="content">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         alt="Project 2">
+                    <h3>PROJECT NAME 2</h3>
+                    <p>Project description will be added here. This will include details about the project's purpose, technologies used, and key features.</p>
+                    <a href="https://drive.google.com/drive/u/0/my-drive/YOUR_PROJECT_2_VIDEO_LINK" 
+                       class="demo-link" 
+                       target="_blank">
+                        View Demo Video
+                    </a>
+                    <p class="link-note">Google Drive link format</p>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="column">
+                <div class="content">
+                    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         alt="Project 3">
+                    <h3>PROJECT NAME 3</h3>
+                    <p>Project description will be added here. This will include details about the project's purpose, technologies used, and key features.</p>
+                    <a href="https://drive.google.com/drive/u/0/my-drive/YOUR_PROJECT_3_VIDEO_LINK" 
+                       class="demo-link" 
+                       target="_blank">
+                        View Demo Video
+                    </a>
+                    <p class="link-note">Google Drive link format</p>
+                </div>
+            </div>
+
+            <!-- Project 4 (Optional) -->
+            <div class="column">
+                <div class="content">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         alt="Project 4">
+                    <h3>PROJECT NAME 4</h3>
+                    <p>Project description will be added here. This will include details about the project's purpose, technologies used, and key features.</p>
+                    <a href="https://drive.google.com/drive/u/0/my-drive/YOUR_PROJECT_4_VIDEO_LINK" 
+                       class="demo-link" 
+                       target="_blank">
+                        View Demo Video
+                    </a>
+                    <p class="link-note">Google Drive link format</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><strong>Email:</strong> info@yuni.com</p>
+                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Address:</strong> 123 Innovation Drive, Tech City</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#">Home</a>
+                    <a href="#">Projects</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">GitHub</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 YUNI Portfolio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple hover effect enhancement
+        document.querySelectorAll('.column').forEach(column => {
+            column.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            
+            column.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+    </script>
+</body>
+</html>
